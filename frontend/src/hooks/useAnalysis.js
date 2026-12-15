@@ -28,7 +28,12 @@ export const useAnalysis = () => {
       setResult(newResult);
 
       // Persist to history in localStorage
-      const existingHistory = JSON.parse(localStorage.getItem('news_analyser_history') || '[]');
+      let existingHistory = [];
+      try {
+        existingHistory = JSON.parse(localStorage.getItem('news_analyser_history') || '[]');
+      } catch {
+        existingHistory = [];
+      }
       const updatedHistory = [newResult, ...existingHistory].slice(0, 10);
       localStorage.setItem('news_analyser_history', JSON.stringify(updatedHistory));
       

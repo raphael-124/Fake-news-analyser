@@ -1,13 +1,15 @@
-from pydantic import BaseModel, HttpUrl
-from typing import Optional
+from pydantic import BaseModel
+from typing import Literal, Optional
+
+ModelType = Literal["logistic", "random_forest", "transformer"]
 
 class TextRequest(BaseModel):
     text: str
-    model_type: str = "logistic"
+    model_type: ModelType = "logistic"
 
 class UrlRequest(BaseModel):
     url: str
-    model_type: str = "logistic"
+    model_type: ModelType = "logistic"
 
 class PredictionResponse(BaseModel):
     prediction: str

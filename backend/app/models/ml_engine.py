@@ -8,6 +8,7 @@ from ..core.config import settings
 transformer_pipeline = None
 lr_model = None
 rf_model = None
+_model_lock = threading.Lock()
 
 def clean_text(text):
     """Clean text by removing punctuation, links, and special characters."""
@@ -55,14 +56,17 @@ def ensure_models_loaded():
     """Lazy-load the traditional ML models on-demand using lazy imports for speed."""
     global lr_model, rf_model
     if lr_model is None or rf_model is None:
-        if not os.path.exists(settings.LR_MODEL_PATH) or not os.path.exists(settings.RF_MODEL_PATH):
-            lr_model, rf_model = train_mock_models()
-        else:
-            try:
-                with open(settings.LR_MODEL_PATH, "rb") as f: lr_model = pickle.load(f)
-                with open(settings.RF_MODEL_PATH, "rb") as f: rf_model = pickle.load(f)
-            except Exception:
+        with _model_lock:
+            if lr_model is not None and rf_model is not None:
+                return
+            if not os.path.exists(settings.LR_MODEL_PATH) or not os.path.exists(settings.RF_MODEL_PATH):
                 lr_model, rf_model = train_mock_models()
+            else:
+                try:
+                    with open(settings.LR_MODEL_PATH, "rb") as f: lr_model = pickle.load(f)
+                    with open(settings.RF_MODEL_PATH, "rb") as f: rf_model = pickle.load(f)
+                except Exception:
+                    lr_model, rf_model = train_mock_models()
 
 def predict_text(text, model_type="logistic"):
     """Predict if the text is real or fake using the specified model."""

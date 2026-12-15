@@ -7,6 +7,16 @@ import ResultCard from './components/ResultCard';
 import HistorySidebar from './components/HistorySidebar';
 import { useAnalysis } from './hooks/useAnalysis';
 
+const HISTORY_KEY = 'news_analyser_history';
+
+const loadHistory = () => {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+  } catch {
+    return []; // corrupted entry - start fresh instead of crashing
+  }
+};
+
 function App() {
   const [activeTab, setActiveTab] = useState('text'); // 'text' or 'url'
   const [inputValue, setInputValue] = useState('');
@@ -17,15 +27,13 @@ function App() {
 
   // Load history on mount
   useEffect(() => {
-    const savedHistory = JSON.parse(localStorage.getItem('news_analyser_history') || '[]');
-    setHistory(savedHistory);
+    setHistory(loadHistory());
   }, []);
 
   // Update history when result changes
   useEffect(() => {
     if (result) {
-      const savedHistory = JSON.parse(localStorage.getItem('news_analyser_history') || '[]');
-      setHistory(savedHistory);
+      setHistory(loadHistory());
     }
   }, [result]);
 
@@ -56,7 +64,7 @@ function App() {
   };
 
   const handleClearHistory = () => {
-    localStorage.removeItem('news_analyser_history');
+    localStorage.removeItem(HISTORY_KEY);
     setHistory([]);
   };
 
