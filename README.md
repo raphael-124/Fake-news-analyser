@@ -66,3 +66,10 @@ Alternatively, run them manually:
 ## License
 Distributed under the MIT License. See `LICENSE` for more information.
 
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started. Feel free to open an issue for bugs, ideas, or questions.
+
+## Support
+
+If you find this project useful, consider giving it a ⭐ on GitHub — it helps others discover it.
