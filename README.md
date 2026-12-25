@@ -59,8 +59,32 @@ You can use the provided `start.bat` file (Windows) to launch both servers simul
     Double-click on **`start.bat`**.
 
 Alternatively, run them manually:
-- **Backend**: `cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload`
-- **Frontend**: `cd frontend && npm install && npm run dev`
+
+1. **Configure environment** (optional — defaults work locally):
+   ```bash
+   cp .env.example .env
+   cp frontend/.env.example frontend/.env
+   ```
+   Key variables: `VITE_API_URL` (frontend → backend URL, default `http://localhost:8000`) and `CORS_ORIGINS` (backend allowed origins, default `["*"]`). See `.env.example` and `backend/app/core/config.py`.
+
+2. **Backend** (runs on http://localhost:8000, docs at `/docs`):
+   ```bash
+   cd backend
+   python -m venv .venv
+   source .venv/bin/activate          # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload
+   ```
+
+3. **Frontend** (runs on http://localhost:5173, in a second terminal):
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+### Windows one-click
+`start.bat` launches both servers automatically.
 
 
 ## License
